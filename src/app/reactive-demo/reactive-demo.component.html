@@ -1,1 +1,140 @@
-<p>reactive-demo works!</p>
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-7">
+      <div class="card shadow">
+
+        <div class="card-header bg-success text-white">
+          <h4 class="mb-0">⚡ Reactive Form</h4>
+          <small>Angular ReactiveFormsModule — FormGroup & FormControl</small>
+        </div>
+
+        <div class="card-body">
+          <form [formGroup]="myForm" (ngSubmit)="onSubmit()">
+
+            <!-- USERNAME -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Username <span class="text-danger">*</span></label>
+              <input type="text" class="form-control"
+                formControlName="username"
+                [class.is-invalid]="f['username'].invalid && f['username'].touched"
+                [class.is-valid]="f['username'].valid && f['username'].touched"
+                placeholder="Enter username">
+              <div class="invalid-feedback">
+                <span *ngIf="f['username'].errors?.['required']">Username is required.</span>
+                <span *ngIf="f['username'].errors?.['minlength']">Minimum 3 characters.</span>
+              </div>
+            </div>
+
+            <!-- EMAIL -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Email <span class="text-danger">*</span></label>
+              <input type="email" class="form-control"
+                formControlName="email"
+                [class.is-invalid]="f['email'].invalid && f['email'].touched"
+                [class.is-valid]="f['email'].valid && f['email'].touched"
+                placeholder="you@example.com">
+              <div class="invalid-feedback">
+                <span *ngIf="f['email'].errors?.['required']">Email is required.</span>
+                <span *ngIf="f['email'].errors?.['email']">Enter a valid email.</span>
+              </div>
+            </div>
+
+            <!-- PASSWORD -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Password <span class="text-danger">*</span></label>
+              <input type="password" class="form-control"
+                formControlName="password"
+                [class.is-invalid]="f['password'].invalid && f['password'].touched"
+                [class.is-valid]="f['password'].valid && f['password'].touched"
+                placeholder="Min. 6 characters">
+              <div class="invalid-feedback">
+                <span *ngIf="f['password'].errors?.['required']">Password is required.</span>
+                <span *ngIf="f['password'].errors?.['minlength']">Minimum 6 characters.</span>
+              </div>
+            </div>
+
+            <!-- ROLE -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Role <span class="text-danger">*</span></label>
+              <select class="form-select"
+                formControlName="role"
+                [class.is-invalid]="f['role'].invalid && f['role'].touched"
+                [class.is-valid]="f['role'].valid && f['role'].touched">
+                <option value="">-- Select Role --</option>
+                <option value="Admin">Admin</option>
+                <option value="User">User</option>
+                <option value="Editor">Editor</option>
+              </select>
+              <div class="invalid-feedback">Please select a role.</div>
+            </div>
+
+            <hr class="my-4">
+            <p class="text-muted fw-semibold mb-3">Additional Information</p>
+
+            <!-- GENDER -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Gender <span class="text-danger">*</span></label>
+              <div class="d-flex gap-3">
+                <div class="form-check">
+                  <input class="form-check-input" type="radio"
+                    formControlName="gender"
+                    value="Male" id="male">
+                  <label class="form-check-label" for="male">Male</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio"
+                    formControlName="gender"
+                    value="Female" id="female">
+                  <label class="form-check-label" for="female">Female</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio"
+                    formControlName="gender"
+                    value="Other" id="other">
+                  <label class="form-check-label" for="other">Other</label>
+                </div>
+              </div>
+              <div class="text-danger small mt-1"
+                *ngIf="f['gender'].invalid && f['gender'].touched">
+                Please select a gender.
+              </div>
+            </div>
+
+            <!-- STATUS -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Status <span class="text-danger">*</span></label>
+              <select class="form-select"
+                formControlName="status"
+                [class.is-invalid]="f['status'].invalid && f['status'].touched"
+                [class.is-valid]="f['status'].valid && f['status'].touched">
+                <option value="">-- Select Status --</option>
+                <option value="Permanent">Permanent</option>
+                <option value="Probationary">Probationary</option>
+              </select>
+              <div class="invalid-feedback">Please select a status.</div>
+            </div>
+
+            <!-- COMMENTS -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Comments</label>
+              <textarea class="form-control" rows="3"
+                formControlName="comments"
+                placeholder="Enter any notes or comments...">
+              </textarea>
+            </div>
+
+            <!-- SUBMIT -->
+            <div class="d-grid mt-4">
+              <button type="submit" class="btn btn-success btn-lg"
+                [disabled]="myForm.invalid">
+                Submit Form
+              </button>
+            </div>
+
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

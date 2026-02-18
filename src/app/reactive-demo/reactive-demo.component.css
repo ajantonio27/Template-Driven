@@ -1,0 +1,120 @@
+.card {
+  border-radius: 16px;
+  border: none;
+  overflow: hidden;
+}
+
+.card-header {
+  background: linear-gradient(135deg, #2f9e44, #20c997) !important;
+  padding: 1.4rem 1.8rem;
+  border-radius: 0 !important;
+}
+
+.card-header h4 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 2px !important;
+}
+
+.card-header small {
+  opacity: 0.8;
+  font-size: 0.8rem;
+}
+
+.card-body {
+  padding: 2rem;
+  background: #ffffff;
+}
+
+/* LABELS */
+.form-label {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #4a5568;
+  margin-bottom: 6px;
+}
+
+/* INPUTS */
+.form-control,
+.form-select {
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 0.6rem 1rem;
+  font-size: 0.92rem;
+  background: #f8fff9;
+  transition: all 0.2s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #2f9e44;
+  box-shadow: 0 0 0 3px rgba(47, 158, 68, 0.12);
+  background: #ffffff;
+}
+
+/* VALID / INVALID STATES */
+.form-control.is-valid,
+.form-select.is-valid {
+  border-color: #2f9e44;
+  background: #f0fff4;
+}
+
+.form-control.is-invalid,
+.form-select.is-invalid {
+  border-color: #e03131;
+  background: #fff5f5;
+}
+
+/* RADIO BUTTONS */
+.form-check-input:checked {
+  background-color: #2f9e44;
+  border-color: #2f9e44;
+}
+
+.form-check-label {
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+/* DIVIDER */
+hr {
+  border-color: #e2e8f0;
+  opacity: 1;
+}
+
+/* SECTION LABELS */
+.text-muted.fw-semibold {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #94a3b8 !important;
+}
+
+/* SUBMIT BUTTON */
+.btn-success {
+  background: linear-gradient(135deg, #2f9e44, #20c997);
+  border: none;
+  border-radius: 12px;
+  padding: 0.75rem;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  transition: all 0.2s ease;
+}
+
+.btn-success:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(47, 158, 68, 0.4);
+}
+
+.btn-success:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* INVALID FEEDBACK */
+.invalid-feedback {
+  font-size: 0.78rem;
+  margin-top: 4px;
+}
